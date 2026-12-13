@@ -73,7 +73,10 @@ body{transition:background .3s}
 .seg.on{background:var(--ink)}
 .seg.cur{background:var(--rasp)}
 main.cover{justify-content:center;align-items:center;text-align:center;gap:22px}
-main.cover h1{font-size:clamp(34px,9vw,64px);line-height:1.05;font-weight:500;font-style:italic}
+main.cover h1,.mid h1{font-size:clamp(34px,9vw,64px);line-height:1.05;font-weight:500;font-style:italic}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;text-align:center}
+.aside{font-style:italic;color:var(--soft);font-size:16px;max-width:32ch;margin-top:-10px}
+main.game.review{display:flex}
 main.gate{justify-content:center;align-items:center;max-width:none;overflow:hidden}
 .env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;background:#fdf6ee;border-radius:8px;box-shadow:0 22px 60px rgba(0,0,0,.45)}
 .env::before{content:"";position:absolute;inset:0;border-radius:8px;z-index:2;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(45,24,48,.14) 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),rgba(45,24,48,.14) 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat,#fdf6ee}
@@ -87,7 +90,7 @@ main.gate{justify-content:center;align-items:center;max-width:none;overflow:hidd
 .env.open .letter{z-index:5;transform:translateY(-70%) scale(14)}
 .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:6;width:30px;height:64px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--ink);font-size:26px;line-height:1}
 .nav.prev{left:4px}.nav.next{right:4px}
-main.game{padding-left:40px;padding-right:40px}
+main.game,main.card{padding-left:40px;padding-right:40px}
 main.finale>h1{font-size:clamp(56px,16vw,88px);font-variant-numeric:tabular-nums}
 .btn.big{font-size:20px;padding:14px 28px}
 h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
