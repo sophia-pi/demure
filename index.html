@@ -258,7 +258,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const K="demure-k",ITER=300000,data=fetch("d.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
+const ITER=300000,data=fetch("d.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 async function unlock(pw){
   const buf=new Uint8Array(await data),te=new TextEncoder();
   const km=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
@@ -268,15 +268,13 @@ async function unlock(pw){
   if(!html.startsWith("<!DOCTYPE html>"))throw 0;return html}
 function show(html,fresh){document.open();document.write(html.replace("<head>","<head><script>window.UNLOCKED=1;window.FRESH="+(fresh?1:0)+"<\/script>"));document.close()}
 (async()=>{
-  let saved=null;try{saved=localStorage.getItem(K)}catch(e){}
-  if(saved){try{return show(await unlock(saved),false)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}
+  try{localStorage.removeItem("demure-k");localStorage.removeItem("yearone-v1")}catch(e){}
   const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const env=$("div","env"),f=$("form"),inp=$("input");let busy=false;
   inp.type="text";inp.id="gate-word";inp.setAttribute("aria-label","Password");inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","none");
   f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const pw=inp.value.trim().toLowerCase();let html=null;
     try{html=await unlock(pw)}catch(_){}
     if(!html){busy=false;env.classList.remove("no");void env.offsetWidth;env.classList.add("no");inp.select();return}
-    try{localStorage.setItem(K,pw)}catch(_){}
     inp.blur();env.classList.add("open");setTimeout(()=>show(html,true),matchMedia("(prefers-reduced-motion: reduce)").matches?0:1500)};
   f.append(inp);env.append($("div","letter"),$("div","flap"),$("div","seal","\u2665"),f);document.getElementById("app").append(env);inp.focus()})();
 </script>
