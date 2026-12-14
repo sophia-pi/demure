@@ -395,7 +395,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const ITER=300000,BUILD='b8fdf8c8edd2';
+const ITER=300000,BUILD='cb3706bf05b6';
 /* phones hold on to old copies. Ask the server which build is current (never cached); if this page is older, reload it under a fresh address */
 fetch("v.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!=BUILD&&!location.search.includes(t))location.replace(location.pathname+"?"+t)}).catch(()=>{});
 const data=fetch("d.bin?"+BUILD,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
