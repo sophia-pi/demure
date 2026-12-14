@@ -222,7 +222,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .mitts svg{position:absolute;width:12vmin;height:10vmin;transform-origin:14% 52%;overflow:visible}
 .mitts.bk svg{left:10.5vmin;top:-2.5vmin;transform:rotate(-48deg)}
 .mitts.ft svg{left:9.500vmin;top:6.500vmin;transform:rotate(-13deg)}
-.kiss{position:absolute;left:50%;bottom:calc(17% + 9vmin);margin-left:-3vmin;font-size:13vmin;line-height:1;opacity:0;z-index:4}
+.kiss{position:absolute;left:calc(50% + 4vmin);bottom:calc(17% + 9.500vmin);width:9vmin;text-align:center;font-size:8.500vmin;line-height:1;opacity:0;z-index:4}
 .win{position:absolute;left:4%;right:4%;top:4%;height:40%;border:1.6vmin solid #6b7a90;border-radius:11vmin 11vmin 3vmin 3vmin;overflow:hidden;box-shadow:inset 0 0 6vmin rgba(0,0,0,.8),0 0 0 .6vmin #2a323c;background:radial-gradient(1.6px 1.6px at 9% 20%,#fff,transparent),radial-gradient(2px 2px at 24% 38%,#fff,transparent),radial-gradient(1.6px 1.6px at 38% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 57% 30%,#fff,transparent),radial-gradient(2px 2px at 71% 14%,#fff,transparent),radial-gradient(1.6px 1.6px at 86% 34%,#fff,transparent),radial-gradient(1.6px 1.6px at 94% 10%,#fff,transparent),#02051a}
 .earth{position:absolute;left:50%;top:52%;width:150vmin;height:150vmin;margin-left:-75vmin;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 42% 12%,#8fdcff,#2f86e6 30%,#0c3f96 62%,#062a66);box-shadow:0 0 5vmin 1vmin rgba(120,200,255,.75)}
 .land{position:absolute;background:#3fae5a;border-radius:46% 54% 60% 40%/55% 42% 58% 45%}
@@ -396,7 +396,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const ITER=300000,BUILD='9bda7663c703';
+const ITER=300000,BUILD='4deeb8075a59';
 /* phones hold on to old copies. Ask the server which build is current (never cached); if this page is older, reload it under a fresh address */
 fetch("v.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!=BUILD&&!location.search.includes(t))location.replace(location.pathname+"?"+t)}).catch(()=>{});
 const data=fetch("d.bin?"+BUILD,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
