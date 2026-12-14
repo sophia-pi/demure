@@ -175,7 +175,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .cam .acts{justify-content:center}
 .campair{position:relative;width:min(88vw,560px);height:min(56vh,420px)}
 .campair>*{position:absolute;top:6%;height:88%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-radius:5px;box-shadow:0 8px 24px rgba(0,0,0,.5);background:#000}
-.campair .her{left:6%;transform:rotate(-6deg)}
+.campair .her{left:2%;top:50%;width:60%;height:auto;aspect-ratio:auto;object-fit:contain;background:#fff;transform:translateY(-50%) rotate(-6deg)} /* her photo keeps its own shape, uncropped */
 .campair .him{right:6%;transform:rotate(5deg)}
 .campair video.him{transform:rotate(5deg) scaleX(-1)}
 .shutter{width:68px;height:68px;border-radius:50%;border:5px solid #fff;background:var(--rasp);padding:0}
@@ -396,7 +396,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const ITER=300000,BUILD='02a8b584f242';
+const ITER=300000,BUILD='14474669ee0c';
 /* phones hold on to old copies. Ask the server which build is current (never cached); if this page is older, reload it under a fresh address */
 fetch("v.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!=BUILD&&!location.search.includes(t))location.replace(location.pathname+"?"+t)}).catch(()=>{});
 const data=fetch("d.bin?"+BUILD,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
