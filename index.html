@@ -208,7 +208,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .ufo{position:absolute;left:50%;top:9%;width:22vmin;margin-left:-11vmin;font-size:20vmin;line-height:1.1;text-align:center}
 .chick,.frog{position:absolute;left:50%;bottom:17%;width:17vmin;height:17vmin;margin-left:-8.5vmin;object-fit:contain}
 .emo{font-size:14vmin;line-height:17vmin;text-align:center}
-.beam{position:absolute;left:50%;top:calc(9% + 13vmin);bottom:19%;width:36vmin;margin-left:-18vmin;background:linear-gradient(rgba(200,255,170,.9),rgba(200,255,170,.12));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0}
+.beam{position:absolute;left:50%;top:calc(9% + 11vmin);bottom:19%;width:36vmin;margin-left:-18vmin;background:linear-gradient(rgba(200,255,170,.9),rgba(200,255,170,.12));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0}
 .s2{background:radial-gradient(circle at 50% 35%,#236868,#081a22)}
 .cabin{position:absolute;inset:0}
 .dash{z-index:2;position:absolute;left:7%;right:7%;bottom:0;height:27%;background:#3a4450;border-radius:7vmin 7vmin 0 0;border-top:1.2vmin solid #66758a;display:flex;gap:4%;justify-content:center;align-items:center}
@@ -404,7 +404,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const ITER=300000,BUILD='f7797daba5ce';
+const ITER=300000,BUILD='4e99d9f518d2';
 /* phones hold on to old copies. Ask the server which build is current (never cached); if this page is older, reload it under a fresh address */
 fetch("v.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!=BUILD&&!location.search.includes(t))location.replace(location.pathname+"?"+t)}).catch(()=>{});
 const data=fetch("d.bin?"+BUILD,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
