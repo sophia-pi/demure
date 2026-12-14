@@ -218,12 +218,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .s1 .frog{margin-left:-17.5vmin}
 .s1 .chick{bottom:calc(17% + 5vmin);z-index:2}
 .alarm{position:absolute;left:50%;top:-11vmin;width:12vmin;margin-left:-6vmin;text-align:center;font-size:9vmin;line-height:1;opacity:0}
-.mitts{position:absolute;left:50%;bottom:17%;width:17vmin;height:17vmin;margin-left:-8.5vmin;z-index:3;pointer-events:none}
-.mitt{position:absolute;top:8vmin;width:6.4vmin;height:8vmin;background:#fff;border:.45vmin solid #d62839;border-radius:46% 46% 30% 30%/52% 52% 20% 20%;box-shadow:0 .3vmin .9vmin rgba(0,0,0,.35)}
-.mitt::before{content:"";position:absolute;left:-2.5vmin;top:36%;width:3vmin;height:3.8vmin;background:#fff;border:.45vmin solid #d62839;border-radius:50%}
-.mitt::after{content:"";position:absolute;left:-.45vmin;right:-.45vmin;bottom:-.45vmin;height:27%;background:#d62839;border-radius:0 0 1.6vmin 1.6vmin}
-.mitt.m1{left:8.5vmin;transform:rotate(-28deg)}
-.mitt.m2{left:20vmin;transform:scaleX(-1) rotate(-28deg)}
+.mitts{position:absolute;left:50%;bottom:17%;width:17vmin;height:17vmin;margin-left:-8.5vmin;pointer-events:none}
+.mitts svg{position:absolute;width:10.5vmin;height:8.600vmin;transform-origin:14% 56%;overflow:visible}
+.mitts.bk svg{left:7.500vmin;top:.5vmin;transform:rotate(-54deg)}
+.mitts.ft svg{left:9.500vmin;top:7.500vmin;transform:rotate(-16deg)}
 .kiss{position:absolute;left:50%;bottom:calc(17% + 9vmin);margin-left:-3vmin;font-size:13vmin;line-height:1;opacity:0;z-index:4}
 .win{position:absolute;left:4%;right:4%;top:4%;height:40%;border:1.6vmin solid #6b7a90;border-radius:11vmin 11vmin 3vmin 3vmin;overflow:hidden;box-shadow:inset 0 0 6vmin rgba(0,0,0,.8),0 0 0 .6vmin #2a323c;background:radial-gradient(1.6px 1.6px at 9% 20%,#fff,transparent),radial-gradient(2px 2px at 24% 38%,#fff,transparent),radial-gradient(1.6px 1.6px at 38% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 57% 30%,#fff,transparent),radial-gradient(2px 2px at 71% 14%,#fff,transparent),radial-gradient(1.6px 1.6px at 86% 34%,#fff,transparent),radial-gradient(1.6px 1.6px at 94% 10%,#fff,transparent),#02051a}
 .earth{position:absolute;left:50%;top:52%;width:150vmin;height:150vmin;margin-left:-75vmin;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 42% 12%,#8fdcff,#2f86e6 30%,#0c3f96 62%,#062a66);box-shadow:0 0 5vmin 1vmin rgba(120,200,255,.75)}
@@ -397,7 +395,7 @@ input{-webkit-user-select:text;user-select:text}
 <body style="background:var(--ink)">
 <main id="app" class="gate"></main>
 <script>
-const ITER=300000,BUILD='2216e94c71e1';
+const ITER=300000,BUILD='b8fdf8c8edd2';
 /* phones hold on to old copies. Ask the server which build is current (never cached); if this page is older, reload it under a fresh address */
 fetch("v.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!=BUILD&&!location.search.includes(t))location.replace(location.pathname+"?"+t)}).catch(()=>{});
 const data=fetch("d.bin?"+BUILD,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
