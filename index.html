@@ -361,7 +361,7 @@ function envelope(){
   const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const env=E("div","env"),card=E("div","card"),front=E("div","face front"),back=E("div","face back"),form=E("form"),input=E("input"),ret=E("div","ret"),stamps=E("div","stamps");
   input.type="text";input.id="gate-word";input.setAttribute("aria-label","Password");input.autocomplete="off";input.spellcheck=false;input.setAttribute("autocapitalize","none");
-  ret.append(E("span","","6969 ur moms house"),E("span","","san clemente, ca 96767"));
+  ret.append(E("span","","3514 mudd hall"),E("span","","evanston, il"));
   stamps.append(E("span","stamp chick","\u{1F425}"),E("span","stamp frog","\u{1F438}"));
   form.append(input,E("i","rule"),E("i","rule"));front.append(ret,E("i","mark"),stamps,form);
   back.append(E("div","letter"),E("div","flap"),E("div","seal","♥"));card.append(front,back);env.append(card);
