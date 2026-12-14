@@ -81,8 +81,8 @@ main.gate{justify-content:center;align-items:center;max-width:none;overflow:hidd
 .env{position:relative;width:min(88vw,380px);aspect-ratio:3/2;perspective:1200px;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
 .gotmail{margin:0;color:#fff;font-family:var(--display);font-style:italic;font-size:clamp(30px,8vw,56px);text-align:center;transition:opacity .4s}
 .gotmail.bye{opacity:0}
-.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.card.flip{transform:rotateY(180deg)}
+.ecard{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.ecard.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:8px;background:#fdf6ee;box-shadow:0 22px 60px rgba(0,0,0,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.back{transform:rotateY(180deg);background:#e2cfbb;perspective:700px}
 .ret{position:absolute;left:6%;top:8%;display:flex;flex-direction:column;text-align:left;font-family:var(--display);font-style:italic;font-size:clamp(10px,3vw,13px);line-height:1.3;color:var(--ink)}
@@ -367,7 +367,7 @@ function show(html,fresh){document.open();document.write(html.replace("<head>","
    open(): it grows, two stamps and a postmark land, it turns over, the flap lifts, the letter slides out and fills the screen */
 function envelope(){
   const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-  const env=E("div","env"),card=E("div","card"),front=E("div","face front"),back=E("div","face back"),form=E("form"),input=E("input"),ret=E("div","ret"),stamps=E("div","stamps"),mark=E("i","mark");
+  const env=E("div","env"),card=E("div","ecard"),front=E("div","face front"),back=E("div","face back"),form=E("form"),input=E("input"),ret=E("div","ret"),stamps=E("div","stamps"),mark=E("i","mark");
   const st=[E("span","stamp chick","\u{1F425}"),E("span","stamp frog","\u{1F438}")];
   input.type="text";input.id="gate-word";input.setAttribute("aria-label","Password");input.autocomplete="off";input.spellcheck=false;input.setAttribute("autocapitalize","none");
   ret.append(E("span","","3514 mudd hall"),E("span","","evanston, il"));
