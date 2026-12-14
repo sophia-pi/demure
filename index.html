@@ -92,7 +92,7 @@ main.gate{justify-content:center;align-items:center;max-width:none;overflow:hidd
 .rule+.rule{width:62%}
 .face.back::before{content:"";position:absolute;inset:0;border-radius:8px;z-index:2;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(45,24,48,.14) 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),rgba(45,24,48,.14) 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat,#fdf6ee}
 .flap{position:absolute;inset:0 0 auto 0;height:58%;background:#f1e3d4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s ease-in;z-index:3}
-.letter{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:var(--paper);border-radius:4px;z-index:1;transition:transform .9s .5s cubic-bezier(.6,0,.3,1)}
+.letter{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:var(--paper);border-radius:4px;z-index:1;box-shadow:0 0 0 1px rgba(45,24,48,.08);transition:transform 1.1s .45s cubic-bezier(.35,.6,.3,1)}
 .seal{position:absolute;left:50%;top:58%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--rasp);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:4;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:opacity .25s}
 .env form{position:absolute;left:27%;right:12%;top:50%;width:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:15px;z-index:4}
 .env input[type=text]{flex:none;border:0;border-bottom:1.5px solid rgba(45,24,48,.4);border-radius:0;background:transparent;padding:2px;width:100%;text-align:left;font-family:var(--display);font-style:italic;font-size:19px;outline:none}
@@ -100,7 +100,8 @@ main.gate{justify-content:center;align-items:center;max-width:none;overflow:hidd
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .seal{transition:opacity .25s}
 .env.open .seal{opacity:0}
-.env.open .letter{z-index:5;transform:translateY(-70%) scale(14)}
+.env.open .letter{transform:translateY(-84%)}
+.env.out .letter{z-index:5;transform:translateY(-45%) scale(14);transition:transform .75s cubic-bezier(.6,0,.4,1)}
 .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:6;width:30px;height:64px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--ink);font-size:26px;line-height:1}
 .nav.prev{left:4px}.nav.next{right:4px}
 main.game,main.card{padding-left:40px;padding-right:40px}
@@ -368,7 +369,7 @@ function envelope(){
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   return{env,form,input,
     wrong(){env.classList.remove("no");void env.offsetWidth;env.classList.add("no");input.select()},
-    open(then){input.blur();if(calm)return then();card.classList.add("flip");setTimeout(()=>env.classList.add("open"),900);setTimeout(then,900+1500)}}}
+    open(then){input.blur();if(calm)return then();card.classList.add("flip");setTimeout(()=>env.classList.add("open"),900);setTimeout(()=>env.classList.add("out"),900+1750);setTimeout(then,900+1750+800)}}}
 
 (async()=>{
   try{localStorage.removeItem("demure-k");localStorage.removeItem("yearone-v1")}catch(e){}
